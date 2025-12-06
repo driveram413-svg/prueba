@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CleanSolutions - Productos de Limpieza Profesional</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables de color y estilos generales */
+        :root {
+            --primary-orange: #FF6B35;
+            --dark-gray: #333333;
+            --electric-blue: #00B4D8;
+            --light-gray: #F5F5F5;
+            --text-dark: #222222;
+            --text-light: #FFFFFF;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --border-radius: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: var(--text-dark);
+            background-color: var(--light-gray);
+            line-height: 1.6;
+        }
+
+        /* Estructura principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header y Navegación */
+        header {
+            background-color: var(--dark-gray);
+            color: var(--text-light);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--primary-orange);
+            font-size: 2rem;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--primary-orange);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            color: var(--primary-orange);
+            background-color: rgba(255, 107, 53, 0.1);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://res.cloudinary.com/dxfjfhq9i/image/upload/v1765034988/seguridad-y-salud-trabajo_a4a54l.jpg');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-light);
+            padding: 100px 0;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary-orange);
+            color: var(--text-light);
+            padding: 15px 30px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: var(--border-radius);
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: 2px solid var(--primary-orange);
+        }
+
+        .cta-button:hover {
+            background-color: transparent;
+            color: var(--primary-orange);
+        }
+
+        /* Sección de servicios */
+        .services-section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark-gray);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-orange);
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Carrusel */
+        .carousel-container {
+            max-width: 900px;
+            margin: 0 auto 60px;
+            position: relative;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .carousel {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+        }
+
+        .carousel-slide img, .carousel-slide video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        .carousel-control {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .carousel-control.active {
+            background-color: var(--primary-orange);
+            transform: scale(1.2);
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-nav:hover {
+            background-color: var(--primary-orange);
+        }
+
+        .prev {
+            left: 20px;
+        }
+
+        .next {
+            right: 20px;
+        }
+
+        /* Calculadora */
+        .calculator-section {
+            background-color: white;
+            padding: 60px 0;
+            margin-bottom: 60px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .calculator-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .calculator {
+            background-color: var(--light-gray);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .product-input {
+            margin-bottom: 25px;
+        }
+
+        .product-input label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--dark-gray);
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .slider-container input[type="range"] {
+            flex: 1;
+            height: 8px;
+            border-radius: 4px;
+            background: #ddd;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider-container input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--primary-orange);
+            cursor: pointer;
+        }
+
+        .slider-value {
+            min-width: 60px;
+            text-align: center;
+            padding: 5px 10px;
+            background-color: white;
+            border-radius: 4px;
+            font-weight: 600;
+            color: var(--electric-blue);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .price-display {
+            background-color: var(--electric-blue);
+            color: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .total-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+
+        .price-breakdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .price-item {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 10px;
+            border-radius: 4px;
+        }
+
+        /* Formulario de contacto */
+        .contact-section {
+            padding: 60px 0;
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            background-color: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-gray);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--electric-blue);
+            outline: none;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .char-count {
+            text-align: right;
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .char-count.warning {
+            color: #ff9800;
+        }
+
+        .char-count.error {
+            color: #f44336;
+        }
+
+        .submit-btn {
+            background-color: var(--primary-orange);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #e55a2e;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-gray);
+            color: var(--text-light);
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--primary-orange);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--electric-blue);
+        }
+
+        .footer-column p, .footer-column a {
+            color: #bbb;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: var(--primary-orange);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #444;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary-orange);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .carousel {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .carousel {
+                height: 300px;
+            }
+            
+            .carousel-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            
+            .price-breakdown {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 70px 0;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .carousel {
+                height: 250px;
+            }
+            
+            .calculator, .contact-form {
+                padding: 20px;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .desktop-menu {
+                display: none;
+                width: 100%;
+            }
+            
+            .desktop-menu.active {
+                display: block;
+            }
+        }
+
+        /* Mensajes de éxito/error */
+        .message {
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+        
+        .message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-spray-can"></i>
+                <h1>Clean<span>Solutions</span></h1>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav class="desktop-menu" id="desktopMenu">
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#calculadora">Calculadora</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <h2>Soluciones Profesionales de Limpieza</h2>
+            <p>Ofrecemos productos de alta calidad para la industria de la limpieza. Desamanchador, colorante y detergente especializados para cada necesidad.</p>
+            <a href="#calculadora" class="cta-button">Calcular Pedido</a>
+        </div>
+    </section>
+
+    <!-- Servicios y Carrusel -->
+    <section class="services-section" id="servicios">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestro Portafolio de Servicios</h2>
+                <p>Descubre nuestra línea de productos profesionales para limpieza industrial y doméstica</p>
+            </div>
+            
+            <div class="carousel-container">
+                <div class="carousel">
+                    <div class="carousel-slide active">
+                        <img src="https://res.cloudinary.com/dxfjfhq9i/image/upload/v1765034988/seguridad-y-salud-trabajo_a4a54l.jpg" alt="Seguridad y salud en el trabajo">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://res.cloudinary.com/dxfjfhq9i/image/upload/v1765036358/Gemini_Generated_Image_cvcdbzcvcdbzcvcd_ml4frl.png" alt="Productos de limpieza profesional">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://res.cloudinary.com/dxfjfhq9i/image/upload/v1765036426/Gemini_Generated_Image_wt9njmwt9njmwt9n_bwvulm.png" alt="Limpieza industrial">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://res.cloudinary.com/dxfjfhq9i/image/upload/v1765036512/Gemini_Generated_Image_tj0jrktj0jrktj0j_kfxfak.png" alt="Aplicación de productos">
+                    </div>
+                    <div class="carousel-slide">
+                        <video autoplay muted loop>
+                            <source src="https://res.cloudinary.com/dxfjfhq9i/video/upload/v1765037250/videoplayback_hgpnao.mp4" type="video/mp4">
+                            Tu navegador no soporta videos HTML5.
+                        </video>
+                    </div>
+                    
+                    <button class="carousel-nav prev" id="prevBtn">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="carousel-nav next" id="nextBtn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    
+                    <div class="carousel-controls" id="carouselControls"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculadora de productos -->
+    <section class="calculator-section" id="calculadora">
+        <div class="container calculator-container">
+            <div class="section-title">
+                <h2>Calcula Tu Pedido</h2>
+                <p>Combina nuestros productos según tus necesidades y calcula el costo total de tu pedido</p>
+            </div>
+            
+            <div class="calculator">
+                <div class="product-input">
+                    <label for="colorante">Colorante: <span id="coloranteValue">0</span> ml</label>
+                    <div class="slider-container">
+                        <input type="range" id="colorante" min="0" max="1000" value="0" step="10">
+                        <div class="slider-value">$<span id="colorantePrice">0</span></div>
+                    </div>
+                </div>
+                
+                <div class="product-input">
+                    <label for="detergente">Detergente: <span id="detergenteValue">0</span> ml</label>
+                    <div class="slider-container">
+                        <input type="range" id="detergente" min="0" max="5000" value="0" step="50">
+                        <div class="slider-value">$<span id="detergentePrice">0</span></div>
+                    </div>
+                </div>
+                
+                <div class="product-input">
+                    <label for="desamanchador">Desamanchador: <span id="desamanchadorValue">0</span> ml</label>
+                    <div class="slider-container">
+                        <input type="range" id="desamanchador" min="0" max="3000" value="0" step="30">
+                        <div class="slider-value">$<span id="desamanchadorPrice">0</span></div>
+                    </div>
+                </div>
+                
+                <div class="price-display">
+                    <p>Total del pedido:</p>
+                    <div class="total-price">$<span id="totalPrice">0</span></div>
+                    <p>IVA incluido (19%)</p>
+                    
+                    <div class="price-breakdown">
+                        <div class="price-item">
+                            <strong>Colorante:</strong> <span id="breakdownColorante">0 ml</span> - $<span id="breakdownColorantePrice">0</span>
+                        </div>
+                        <div class="price-item">
+                            <strong>Detergente:</strong> <span id="breakdownDetergente">0 ml</span> - $<span id="breakdownDetergentePrice">0</span>
+                        </div>
+                        <div class="price-item">
+                            <strong>Desamanchador:</strong> <span id="breakdownDesamanchador">0 ml</span> - $<span id="breakdownDesamanchadorPrice">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulario de contacto -->
+    <section class="contact-section" id="contacto">
+        <div class="container contact-container">
+            <div class="section-title">
+                <h2>Contacto</h2>
+                <p>Completa el formulario y nos pondremos en contacto contigo en menos de 24 horas</p>
+            </div>
+            
+            <div class="message" id="formMessage"></div>
+            
+            <form class="contact-form" id="contactForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nombre">Nombre completo *</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pais">País *</label>
+                        <select id="pais" name="pais" required>
+                            <option value="">Selecciona tu país</option>
+                            <option value="Colombia">Colombia</option>
+                            <option value="México">México</option>
+                            <option value="Argentina">Argentina</option>
+                            <option value="Chile">Chile</option>
+                            <option value="Perú">Perú</option>
+                            <option value="Ecuador">Ecuador</option>
+                            <option value="España">España</option>
+                            <option value="Estados Unidos">Estados Unidos</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="celular">Número de celular *</label>
+                        <input type="tel" id="celular" name="celular" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Correo electrónico *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="descripcion">Descripción de tu pedido o consulta (máx. 200 caracteres) *</label>
+                    <textarea id="descripcion" name="descripcion" rows="4" maxlength="200" required></textarea>
+                    <div class="char-count" id="charCount">0/200</div>
+                </div>
+                
+                <button type="submit" class="submit-btn">Enviar Consulta</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>CleanSolutions</h3>
+                    <p>Líderes en productos de limpieza profesional para la industria y el hogar. Calidad garantizada y precios competitivos.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Productos</h3>
+                    <a href="#calculadora">Colorante Profesional</a>
+                    <a href="#calculadora">Detergente Industrial</a>
+                    <a href="#calculadora">Desamanchador Potente</a>
+                    <a href="#calculadora">Combos Personalizados</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Calle 123 #45-67, Bogotá, Colombia</p>
+                    <p><i class="fas fa-phone"></i> +57 321 123 4567</p>
+                    <p><i class="fas fa-envelope"></i> info@cleansolutions.com</p>
+                    <p><i class="fas fa-clock"></i> Lunes a Viernes: 8:00 AM - 6:00 PM</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 CleanSolutions. Todos los derechos reservados. | Diseño y desarrollo web profesional</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Variables globales
+        const carouselSlides = document.querySelectorAll('.carousel-slide');
+        const carouselControls = document.getElementById('carouselControls');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        let currentSlide = 0;
+        
+        // Precios de productos
+        const prices = {
+            colorante: 4000, // por ml
+            detergente: 250, // por ml
+            desamanchador: 300 // por ml
+        };
+        
+        // Inicializar el carrusel
+        function initCarousel() {
+            // Crear controles del carrusel
+            carouselSlides.forEach((_, index) => {
+                const control = document.createElement('div');
+                control.classList.add('carousel-control');
+                if (index === 0) control.classList.add('active');
+                control.addEventListener('click', () => goToSlide(index));
+                carouselControls.appendChild(control);
+            });
+            
+            // Iniciar rotación automática del carrusel
+            setInterval(() => {
+                nextSlide();
+            }, 5000);
+        }
+        
+        // Cambiar a una diapositiva específica
+        function goToSlide(index) {
+            carouselSlides[currentSlide].classList.remove('active');
+            document.querySelectorAll('.carousel-control')[currentSlide].classList.remove('active');
+            
+            currentSlide = (index + carouselSlides.length) % carouselSlides.length;
+            
+            carouselSlides[currentSlide].classList.add('active');
+            document.querySelectorAll('.carousel-control')[currentSlide].classList.add('active');
+        }
+        
+        // Siguiente diapositiva
+        function nextSlide() {
+            goToSlide(currentSlide + 1);
+        }
+        
+        // Diapositiva anterior
+        function prevSlide() {
+            goToSlide(currentSlide - 1);
+        }
+        
+        // Inicializar calculadora
+        function initCalculator() {
+            const coloranteSlider = document.getElementById('colorante');
+            const detergenteSlider = document.getElementById('detergente');
+            const desamanchadorSlider = document.getElementById('desamanchador');
+            
+            // Actualizar valores de los sliders
+            coloranteSlider.addEventListener('input', updateCalculator);
+            detergenteSlider.addEventListener('input', updateCalculator);
+            desamanchadorSlider.addEventListener('input', updateCalculator);
+            
+            // Actualizar calculadora al cargar la página
+            updateCalculator();
+        }
+        
+        // Actualizar calculadora
+        function updateCalculator() {
+            const coloranteValue = parseInt(document.getElementById('colorante').value);
+            const detergenteValue = parseInt(document.getElementById('detergente').value);
+            const desamanchadorValue = parseInt(document.getElementById('desamanchador').value);
+            
+            // Calcular precios individuales
+            const colorantePrice = coloranteValue * prices.colorante;
+            const detergentePrice = detergenteValue * prices.detergente;
+            const desamanchadorPrice = desamanchadorValue * prices.desamanchador;
+            
+            // Calcular total
+            const totalPrice = colorantePrice + detergentePrice + desamanchadorPrice;
+            
+            // Actualizar valores en la interfaz
+            document.getElementById('coloranteValue').textContent = coloranteValue;
+            document.getElementById('detergenteValue').textContent = detergenteValue;
+            document.getElementById('desamanchadorValue').textContent = desamanchadorValue;
+            
+            document.getElementById('colorantePrice').textContent = colorantePrice.toLocaleString();
+            document.getElementById('detergentePrice').textContent = detergentePrice.toLocaleString();
+            document.getElementById('desamanchadorPrice').textContent = desamanchadorPrice.toLocaleString();
+            
+            document.getElementById('totalPrice').textContent = totalPrice.toLocaleString();
+            
+            // Actualizar desglose
+            document.getElementById('breakdownColorante').textContent = `${coloranteValue} ml`;
+            document.getElementById('breakdownColorantePrice').textContent = colorantePrice.toLocaleString();
+            
+            document.getElementById('breakdownDetergente').textContent = `${detergenteValue} ml`;
+            document.getElementById('breakdownDetergentePrice').textContent = detergentePrice.toLocaleString();
+            
+            document.getElementById('breakdownDesamanchador').textContent = `${desamanchadorValue} ml`;
+            document.getElementById('breakdownDesamanchadorPrice').textContent = desamanchadorPrice.toLocaleString();
+        }
+        
+        // Inicializar formulario de contacto
+        function initContactForm() {
+            const contactForm = document.getElementById('contactForm');
+            const descripcionTextarea = document.getElementById('descripcion');
+            const charCount = document.getElementById('charCount');
+            const formMessage = document.getElementById('formMessage');
+            
+            // Contador de caracteres
+            descripcionTextarea.addEventListener('input', function() {
+                const currentLength = this.value.length;
+                charCount.textContent = `${currentLength}/200`;
+                
+                // Cambiar color según cantidad de caracteres
+                charCount.classList.remove('warning', 'error');
+                if (currentLength > 180 && currentLength <= 200) {
+                    charCount.classList.add('warning');
+                } else if (currentLength > 200) {
+                    charCount.classList.add('error');
+                }
+            });
+            
+            // Envío del formulario
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validar formulario
+                const nombre = document.getElementById('nombre').value.trim();
+                const pais = document.getElementById('pais').value;
+                const celular = document.getElementById('celular').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const descripcion = descripcionTextarea.value.trim();
+                
+                if (!nombre || !pais || !celular || !email || !descripcion) {
+                    showMessage('Por favor, completa todos los campos obligatorios.', 'error');
+                    return;
+                }
+                
+                if (descripcion.length > 200) {
+                    showMessage('La descripción no puede superar los 200 caracteres.', 'error');
+                    return;
+                }
+                
+                // Obtener valores de la calculadora para incluirlos en el correo
+                const coloranteValue = parseInt(document.getElementById('colorante').value);
+                const detergenteValue = parseInt(document.getElementById('detergente').value);
+                const desamanchadorValue = parseInt(document.getElementById('desamanchador').value);
+                
+                const totalPrice = document.getElementById('totalPrice').textContent;
+                
+                // Simular envío de correo
+                // En un entorno real, aquí se haría una petición a un servidor
+                // que manejaría el envío del correo con las credenciales proporcionadas
+                const emailData = {
+                    to: 'driveram413@gmail.com',
+                    subject: `Nueva consulta de ${nombre}`,
+                    body: `
+                        Nueva consulta desde el sitio web:
+                        
+                        Nombre: ${nombre}
+                        País: ${pais}
+                        Celular: ${celular}
+                        Email: ${email}
+                        
+                        Descripción:
+                        ${descripcion}
+                        
+                        Pedido calculado:
+                        - Colorante: ${coloranteValue} ml
+                        - Detergente: ${detergenteValue} ml
+                        - Desamanchador: ${desamanchadorValue} ml
+                        - Total: $${totalPrice}
+                    `
+                };
+                
+                // Simular envío
+                setTimeout(() => {
+                    showMessage('¡Consulta enviada con éxito! Nos pondremos en contacto contigo en menos de 24 horas.', 'success');
+                    contactForm.reset();
+                    charCount.textContent = '0/200';
+                    charCount.classList.remove('warning', 'error');
+                }, 1000);
+            });
+        }
+        
+        // Mostrar mensajes en el formulario
+        function showMessage(text, type) {
+            const formMessage = document.getElementById('formMessage');
+            formMessage.textContent = text;
+            formMessage.className = `message ${type}`;
+            formMessage.style.display = 'block';
+            
+            // Ocultar mensaje después de 5 segundos
+            setTimeout(() => {
+                formMessage.style.display = 'none';
+            }, 5000);
+        }
+        
+        // Menú móvil
+        function initMobileMenu() {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const desktopMenu = document.getElementById('desktopMenu');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                desktopMenu.classList.toggle('active');
+                this.innerHTML = desktopMenu.classList.contains('active') 
+                    ? '<i class="fas fa-times"></i>' 
+                    : '<i class="fas fa-bars"></i>';
+            });
+            
+            // Cerrar menú al hacer clic en un enlace
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    desktop
